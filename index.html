@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Voting System 🗳️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#EFF6FF}
+.hero{background:linear-gradient(135deg,#1E40AF,#2563EB);color:#fff;text-align:center;padding:40px 16px;border-radius:0 0 30px 30px}
+.hero h1{font-size:32px}.hero p{margin-top:8px;opacity:.9;line-height:1.6}
+.box{max-width:650px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.06);text-align:center}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #BFDBFE;margin-bottom:12px;font-size:15px;text-align:center}
+.btn{background:#2563EB;color:#fff;border:none;padding:13px 25px;border-radius:25px;font-weight:bold;cursor:pointer;width:100%;font-size:16px}
+.candidate{display:flex;align-items:center;gap:12px;background:#F8FAFC;border:2px solid #E2E8F0;border-radius:14px;padding:14px;margin-bottom:12px;text-align:left}
+.candidate b{font-size:16px}.candidate p{color:#64748B;font-size:13px}
+.voteBtn{background:#16A34A;color:#fff;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin-left:auto;white-space:nowrap}
+.bar{height:10px;background:#E2E8F0;border-radius:10px;margin-top:8px;overflow:hidden}
+.fill{height:100%;background:#2563EB;border-radius:10px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="hero"><h1>🗳️ Online Voting System</h1><p>Secure • Transparent • Live Counting<br>Vote From Anywhere, No Queue!</p></div>
+<div class="box">
+
+<!-- STEP 1 LOGIN -->
+<div class="card" id="loginBox">
+<h2>🔐 Voter Login</h2><p style="color:#64748B;margin:8px 0 14px;">Enter Voter ID to Vote</p>
+<input id="voterId" placeholder="Enter Voter ID - Eg: ABC1234567">
+<button class="btn" onclick="sendOTP()">Send OTP →</button>
+<p style="font-size:12px;color:#94A3B8;margin-top:10px;">Demo ke liye koi bhi ID daalo</p>
+</div>
+
+<!-- STEP 2 OTP -->
+<div class="card hidden" id="otpBox">
+<h2>📱 OTP Verification</h2><p style="color:#64748B;margin:8px 0 14px;">OTP sent to your mobile: <b id="showOTP" style="color:#2563EB;">1234</b> (Demo OTP)</p>
+<input id="otpInput" placeholder="Enter OTP - 1234">
+<button class="btn" onclick="verifyOTP()">Verify & Vote →</button>
+</div>
+
+<!-- STEP 3 VOTE -->
+<div class="hidden" id="voteBox">
+<div class="card"><h2>✅ Choose Your Candidate</h2><p style="color:#64748B;margin-top:6px;">One Person, One Vote</p></div>
+<div class="candidate"><span style="font-size:36px;">👨‍💼</span><div><b>Rahul Sharma</b><p>Party: Student Unity • Symbol: 📚 Book</p></div><button class="voteBtn" onclick="vote('Rahul')">Vote</button></div>
+<div class="candidate"><span style="font-size:36px;">👩‍💼</span><div><b>Priya Verma</b><p>Party: Youth Power • Symbol: 🌟 Star</p></div><button class="voteBtn" onclick="vote('Priya')">Vote</button></div>
+<div class="candidate"><span style="font-size:36px;">👨‍💼</span><div><b>Amit Kumar</b><p>Party: New India • Symbol: 🪷 Lotus</p></div><button class="voteBtn" onclick="vote('Amit')">Vote</button></div>
+</div>
+
+<!-- STEP 4 RESULT -->
+<div class="card hidden" id="resultBox">
+<h2>🎉 Thank You For Voting!</h2><p style="color:#16A34A;font-weight:bold;margin:10px 0;">Your Vote is Counted Successfully!</p>
+<h3 style="margin:12px 0;">📊 Live Results</h3>
+<div style="text-align:left;margin-bottom:10px;"><b>Rahul Sharma - <span id="c1">45</span> votes</b><div class="bar"><div class="fill" id="b1" style="width:45%"></div></div></div>
+<div style="text-align:left;margin-bottom:10px;"><b>Priya Verma - <span id="c2">35</span> votes</b><div class="bar"><div class="fill" id="b2" style="width:35%;background:#F97316"></div></div></div>
+<div style="text-align:left;"><b>Amit Kumar - <span id="c3">20</span> votes</b><div class="bar"><div class="fill" id="b3" style="width:20%;background:#16A34A"></div></div></div>
+<button class="btn" style="margin-top:16px;background:#16A34A" onclick="location.reload()">Vote Again (Demo)</button>
+</div>
+
+<p style="text-align:center;color:#94A3B8;font-size:13px;">Made with ❤️ by Divyanshi Priya | 100% Secure & Transparent</p>
+</div>
+<script>
+let votes={Rahul:45,Priya:35,Amit:20};
+function sendOTP(){
+let id=document.getElementById('voterId').value;
+if(id==''){alert('Please Enter Voter ID');return;}
+document.getElementById('loginBox').classList.add('hidden');
+document.getElementById('otpBox').classList.remove('hidden');
+}
+function verifyOTP(){
+let o=document.getElementById('otpInput').value;
+if(o!='1234'){alert('Wrong OTP! Demo OTP is 1234');return;}
+document.getElementById('otpBox').classList.add('hidden');
+document.getElementById('voteBox').classList.remove('hidden');
+}
+function vote(name){
+votes[name]++; 
+let total=votes.Rahul+votes.Priya+votes.Amit;
+document.getElementById('c1').innerText=votes.Rahul;
+document.getElementById('c2').innerText=votes.Priya;
+document.getElementById('c3').innerText=votes.Amit;
+document.getElementById('b1').style.width=(votes.Rahul/total*100)+'%';
+document.getElementById('b2').style.width=(votes.Priya/total*100)+'%';
+document.getElementById('b3').style.width=(votes.Amit/total*100)+'%';
+document.getElementById('voteBox').classList.add('hidden');
+document.getElementById('resultBox').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
